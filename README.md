@@ -123,9 +123,11 @@ python manage.py collectstatic --noinput --settings=config.settings
 
 Production checklist:
 
-- Set `DJANGO_DEBUG=false`, a unique `DJANGO_SECRET_KEY`, and exact
+- Set `DJANGO_DEBUG=false` (the default), a unique `DJANGO_SECRET_KEY`, and exact
   `DJANGO_ALLOWED_HOSTS`. On Render, the service's
   `RENDER_EXTERNAL_HOSTNAME` is also added automatically.
+- The backend root (`/`) returns a small JSON health response and can be used
+  as the Render health check path.
 - Configure `CORS_ALLOWED_ORIGINS` and `CSRF_TRUSTED_ORIGINS` for the deployed
   frontend and backend origins.
 - Configure a production SMS backend and a real email backend.
